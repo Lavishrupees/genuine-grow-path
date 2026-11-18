@@ -1,0 +1,1 @@
+- Privileged account suspension, reactivation, and identity deletion must run through authenticated server functions that verify administrator authorization; immutable account-action history remains separate from customer financial records.

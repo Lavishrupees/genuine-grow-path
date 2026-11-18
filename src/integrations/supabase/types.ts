@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_account_actions: {
+        Row: {
+          action: string
+          actor_email: string
+          actor_user_id: string
+          completed_at: string | null
+          created_at: string
+          details: Json
+          id: string
+          outcome: string
+          target_email: string
+          target_name: string
+          target_user_id: string
+        }
+        Insert: {
+          action: string
+          actor_email: string
+          actor_user_id: string
+          completed_at?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          outcome?: string
+          target_email: string
+          target_name: string
+          target_user_id: string
+        }
+        Update: {
+          action?: string
+          actor_email?: string
+          actor_user_id?: string
+          completed_at?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          outcome?: string
+          target_email?: string
+          target_name?: string
+          target_user_id?: string
+        }
+        Relationships: []
+      }
       chat_conversations: {
         Row: {
           created_at: string
@@ -143,15 +185,7 @@ export type Database = {
           updated_at?: string
           user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "investments_portfolio_id_fkey"
-            columns: ["portfolio_id"]
-            isOneToOne: false
-            referencedRelation: "portfolios"
-            referencedColumns: ["portfolio_id"]
-          },
-        ]
+        Relationships: []
       }
       portfolios: {
         Row: {
@@ -188,6 +222,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          account_status: string
           balance: number
           created_at: string
           email: string
@@ -202,6 +237,7 @@ export type Database = {
           verified: boolean
         }
         Insert: {
+          account_status?: string
           balance?: number
           created_at?: string
           email?: string
@@ -216,6 +252,7 @@ export type Database = {
           verified?: boolean
         }
         Update: {
+          account_status?: string
           balance?: number
           created_at?: string
           email?: string
@@ -296,6 +333,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_begin_account_action: {
+        Args: { _action: string; _target_user_id: string }
+        Returns: string
+      }
+      admin_finish_account_action: {
+        Args: {
+          _action_id: string
+          _error_message?: string
+          _succeeded: boolean
+        }
+        Returns: undefined
+      }
       can_access_conversation: { Args: { _cid: string }; Returns: boolean }
       chat_mark_read_admin: { Args: { _cid: string }; Returns: undefined }
       chat_mark_read_visitor: { Args: { _cid: string }; Returns: undefined }
@@ -311,6 +360,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_account_active: { Args: never; Returns: boolean }
       is_admin: { Args: never; Returns: boolean }
       revoke_admin_by_email: { Args: { _email: string }; Returns: string }
     }

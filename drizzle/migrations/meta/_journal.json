@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795009668469,
+      "tag": "0000_admin_account_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795009714590,
+      "tag": "0001_enforce_suspended_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795009766212,
+      "tag": "0002_retain_financial_and_support_records",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+- [x] Add admin-only account controls and record each account-management action.
+- [x] Safeguard customer financial and support records during permanent account removal.
+- [ ] Connect account controls, search, and recent action history in the admin dashboard.
+- [ ] Run the targeted search tests and verify preview/build diagnostics.
