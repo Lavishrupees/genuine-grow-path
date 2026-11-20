@@ -11,3 +11,16 @@ export function matchesAdminUserSearch(user: AdminSearchableUser, query: string)
     value.toLowerCase().includes(normalizedQuery),
   );
 }
+
+export function getAccountDeletionBlockReason(
+  activeInvestmentCount: number,
+  unsettledTransactionCount: number,
+) {
+  if (activeInvestmentCount > 0) return "This account has an active investment and cannot be deleted yet.";
+  if (unsettledTransactionCount > 0) return "This account has an unsettled transaction and cannot be deleted yet.";
+  return null;
+}
+
+export function getAdminAccountStatusLabel(status: string) {
+  return status === "suspended" ? "Suspended" : "Active";
+}

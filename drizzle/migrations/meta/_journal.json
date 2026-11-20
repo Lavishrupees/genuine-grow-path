@@ -22,6 +22,27 @@
       "when": 1795009766212,
       "tag": "0002_retain_financial_and_support_records",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795158404356,
+      "tag": "0003_complete_account_retention_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795158470823,
+      "tag": "0004_audit_rejected_account_actions",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795158553194,
+      "tag": "0005_allow_guest_support_policy_checks",
+      "breakpoints": true
     }
   ]
 }

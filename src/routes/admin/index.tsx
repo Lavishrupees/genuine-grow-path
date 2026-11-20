@@ -21,7 +21,7 @@ export const Route = createFileRoute("/admin/")({
 type ProfileRow = {
   id: string; name: string; email: string; plan: string;
   balance: number; invested: number; total_deposits: number; total_withdrawals: number;
-  verified: boolean; two_factor: boolean; created_at: string;
+  verified: boolean; two_factor: boolean; created_at: string; account_status: string; is_admin: boolean;
 };
 type TxRow = {
   id: string; user_id: string; type: string; method: string | null;
@@ -59,13 +59,18 @@ function AdminPage() {
   const [portfolios, setPortfolios] = useState<PortfolioRow[]>([]);
 
   const load = useCallback(async () => {
-    const [u, t, c, p] = await Promise.all([
+    const [u, t, c, p, r] = await Promise.all([
       supabase.from("profiles").select("*").order("created_at", { ascending: false }),
       supabase.from("transactions").select("*").order("created_at", { ascending: false }).limit(200),
       supabase.from("chat_conversations").select("*").order("last_message_at", { ascending: false }).limit(500),
       supabase.from("portfolios").select("*"),
+      supabase.from("user_roles").select("user_id, role"),
     ]);
-    setUsers((u.data ?? []) as ProfileRow[]);
+    const adminIds = new Set((r.data ?? []).filter(role => role.role === "admin").map(role => role.user_id));
+    setUsers(((u.data ?? []) as Omit<ProfileRow, "is_admin">[]).map(profile => ({
+      ...profile,
+      is_admin: adminIds.has(profile.id),
+    })));
     setTxs((t.data ?? []) as TxRow[]);
     setConversations((c.data ?? []) as Conversation[]);
     setPortfolios((p.data ?? []) as PortfolioRow[]);
@@ -193,7 +198,7 @@ function AdminPage() {
         </TabsContent>
 
         <TabsContent value="users" className="mt-4">
-          <UsersPanel users={users} portfolios={portfolios} onChanged={load} />
+          <UsersPanel users={users} portfolios={portfolios} currentAdminId={session?.user.id ?? ""} onChanged={load} />
         </TabsContent>
 
 
