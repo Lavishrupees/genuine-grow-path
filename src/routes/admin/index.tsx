@@ -106,7 +106,7 @@ function AdminPage() {
   const approveTx = async (tx: TxRow) => {
     const profile = users.find(u => u.id === tx.user_id);
     if (!profile) { toast.error("User not found"); return; }
-    let updates: Partial<ProfileRow> = {};
+    let updates: Partial<Omit<ProfileRow, "is_admin">> = {};
     if (tx.type === "deposit") {
       updates = {
         balance: Number(profile.balance) + Number(tx.amount),

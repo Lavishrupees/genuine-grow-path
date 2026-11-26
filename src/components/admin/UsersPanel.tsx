@@ -414,7 +414,7 @@ function UserProfileDialog({
 
           {!protectedAccount && <section className="mt-4 space-y-2 border-t border-border pt-4" aria-label="Account access controls">
             <h3 className="text-sm font-semibold">Account access</h3>
-            <p className="text-xs text-muted-foreground">Financial history and investment records are retained if this account is removed. Accounts with active investments or unsettled transactions cannot be deleted.</p>
+            <p className="text-xs text-muted-foreground">Financial and investment records are retained if this account is removed. Deletion requires no active investments, unsettled transactions, or cash balance.</p>
             <div className="flex flex-wrap gap-2">
               {user.account_status === "suspended" ? (
                 <Button type="button" size="sm" variant="outline" disabled={accountActionSaving} onClick={() => setAccountAction("reactivate")}>

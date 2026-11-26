@@ -1,4 +1,5 @@
-import { describe, expect, test } from "bun:test";
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import { getAccountDeletionBlockReason, getAdminAccountStatusLabel, matchesAdminUserSearch } from "./admin-account-actions";
 
 const user = {
@@ -7,44 +8,29 @@ const user = {
   email: "katrina@example.com",
 };
 
-describe("admin account search", () => {
-  test("finds users by name without case sensitivity", () => {
-    expect(matchesAdminUserSearch(user, "KATRINA")).toBe(true);
-  });
-
-  test("finds users by email", () => {
-    expect(matchesAdminUserSearch(user, "katrina@example.com")).toBe(true);
-  });
-
-  test("finds users by account ID", () => {
-    expect(matchesAdminUserSearch(user, "5c96f5ea-0aaf")).toBe(true);
-  });
+test("search finds accounts by name, email, and account ID", () => {
+  assert.equal(matchesAdminUserSearch(user, "KATRINA"), true);
+  assert.equal(matchesAdminUserSearch(user, "katrina@example.com"), true);
+  assert.equal(matchesAdminUserSearch(user, "5c96f5ea-0aaf"), true);
 });
 
-describe("account deletion safeguards", () => {
-  test("blocks deletion while any active investment remains", () => {
-    expect(getAccountDeletionBlockReason(1, 0)).toBe(
-      "This account has an active investment and cannot be deleted yet.",
-    );
-  });
-
-  test("blocks deletion while any transaction is unsettled", () => {
-    expect(getAccountDeletionBlockReason(0, 1)).toBe(
-      "This account has an unsettled transaction and cannot be deleted yet.",
-    );
-  });
-
-  test("allows deletion when no investments or transactions are unsettled", () => {
-    expect(getAccountDeletionBlockReason(0, 0)).toBeNull();
-  });
+test("deletion is blocked while an active investment remains", () => {
+  assert.equal(getAccountDeletionBlockReason(1, 0, 0), "This account has an active investment and cannot be deleted yet.");
 });
 
-describe("account status display", () => {
-  test("shows suspended status for a suspended account", () => {
-    expect(getAdminAccountStatusLabel("suspended")).toBe("Suspended");
-  });
+test("deletion is blocked while a transaction is unsettled", () => {
+  assert.equal(getAccountDeletionBlockReason(0, 1, 0), "This account has an unsettled transaction and cannot be deleted yet.");
+});
 
-  test("defaults other account statuses to Active", () => {
-    expect(getAdminAccountStatusLabel("active")).toBe("Active");
-  });
+test("deletion is blocked while a non-zero cash balance remains", () => {
+  assert.equal(getAccountDeletionBlockReason(0, 0, 100), "This account has a non-zero cash balance and cannot be deleted yet.");
+});
+
+test("deletion is allowed only when the investment, transaction, and balance checks are clear", () => {
+  assert.equal(getAccountDeletionBlockReason(0, 0, 0), null);
+});
+
+test("account status labels distinguish suspended accounts", () => {
+  assert.equal(getAdminAccountStatusLabel("suspended"), "Suspended");
+  assert.equal(getAdminAccountStatusLabel("active"), "Active");
 });

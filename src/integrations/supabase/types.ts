@@ -333,18 +333,38 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_begin_account_action: {
-        Args: { _action: string; _target_user_id: string }
-        Returns: string
-      }
-      admin_finish_account_action: {
-        Args: {
-          _action_id: string
-          _error_message?: string
-          _succeeded: boolean
-        }
-        Returns: undefined
-      }
+      admin_begin_account_action:
+        | {
+            Args: { _action: string; _target_user_id: string }
+            Returns: string
+          }
+        | {
+            Args: {
+              _action: string
+              _actor_email: string
+              _actor_user_id: string
+              _target_user_id: string
+            }
+            Returns: string
+          }
+      admin_finish_account_action:
+        | {
+            Args: {
+              _action_id: string
+              _actor_user_id: string
+              _error_message?: string
+              _succeeded: boolean
+            }
+            Returns: undefined
+          }
+        | {
+            Args: {
+              _action_id: string
+              _error_message?: string
+              _succeeded: boolean
+            }
+            Returns: undefined
+          }
       can_access_conversation: { Args: { _cid: string }; Returns: boolean }
       chat_mark_read_admin: { Args: { _cid: string }; Returns: undefined }
       chat_mark_read_visitor: { Args: { _cid: string }; Returns: undefined }

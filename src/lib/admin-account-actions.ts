@@ -15,9 +15,11 @@ export function matchesAdminUserSearch(user: AdminSearchableUser, query: string)
 export function getAccountDeletionBlockReason(
   activeInvestmentCount: number,
   unsettledTransactionCount: number,
+  balance: number,
 ) {
   if (activeInvestmentCount > 0) return "This account has an active investment and cannot be deleted yet.";
   if (unsettledTransactionCount > 0) return "This account has an unsettled transaction and cannot be deleted yet.";
+  if (balance !== 0) return "This account has a non-zero cash balance and cannot be deleted yet.";
   return null;
 }
 
