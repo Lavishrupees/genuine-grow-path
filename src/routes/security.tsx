@@ -7,7 +7,14 @@ import { Lock, ShieldCheck, BadgeCheck, KeyRound, Server, FileCheck } from "luci
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/security")({
-  head: () => ({ meta: [{ title: "Security — Genuine Investment" }, { name: "description", content: "SSL encryption, 2FA login, KYC verification and how we protect your account." }] }),
+  head: () => ({ meta: [
+    { title: "Security — Genuine Investment" },
+    { name: "description", content: "SSL encryption, 2FA login, KYC verification and how we protect your account." },
+    { property: "og:title", content: "Security — Genuine Investment" },
+    { property: "og:description", content: "SSL encryption, 2FA login, KYC verification and how we protect your account." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Security,
 });
 

@@ -23,6 +23,7 @@ export const Route = createFileRoute("/portfolio")({
       { property: "og:description", content: "Track your investments, portfolio value and performance in one premium dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex,nofollow" },
     ],
   }),
   component: PortfolioPage,

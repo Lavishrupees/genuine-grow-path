@@ -13,6 +13,10 @@ export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [
     { title: "Contact us — Genuine Investment" },
     { name: "description", content: "Get in touch with Genuine Investment support 24/7 by phone, email or live chat." },
+    { property: "og:title", content: "Contact us — Genuine Investment" },
+    { property: "og:description", content: "Get in touch with Genuine Investment support 24/7 by phone, email or live chat." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ]}),
   component: Contact,
 });

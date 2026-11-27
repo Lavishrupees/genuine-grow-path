@@ -40,11 +40,12 @@ function isChunkLoadError(error: Error) {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
+  const normalizedError = error instanceof Error ? error : new Error(String(error));
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-    if (isChunkLoadError(error) && typeof window !== "undefined") {
+    reportLovableError(normalizedError, { boundary: "tanstack_root_error_component" });
+    if (isChunkLoadError(normalizedError) && typeof window !== "undefined") {
       const key = "__chunk_reload_at";
       const last = Number(sessionStorage.getItem(key) || 0);
       if (Date.now() - last > 10_000) {
@@ -52,7 +53,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         window.location.reload();
       }
     }
-  }, [error]);
+  }, [normalizedError]);
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -60,7 +61,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <p className="mt-2 text-sm text-muted-foreground">Please try again.</p>
         <button
           onClick={() => {
-            if (isChunkLoadError(error)) { window.location.reload(); return; }
+            if (isChunkLoadError(normalizedError)) { window.location.reload(); return; }
             router.invalidate();
             reset();
           }}
@@ -86,8 +87,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Genuine Investment — Together we succeed" },
       { name: "twitter:description", content: "Trusted investment platform offering plans across stocks, crypto and long-term portfolios. Together we succeed." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/70bb9350-2aa0-4e59-96f0-45fc0e3e200b/id-preview-618f2c25--8b34388c-310d-4400-93ca-386f9da8501c.lovable.app-1783894859614.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/70bb9350-2aa0-4e59-96f0-45fc0e3e200b/id-preview-618f2c25--8b34388c-310d-4400-93ca-386f9da8501c.lovable.app-1783894859614.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

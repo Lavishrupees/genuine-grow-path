@@ -11,7 +11,14 @@ import { toast } from "sonner";
 import { ArrowUpFromLine } from "lucide-react";
 
 export const Route = createFileRoute("/withdraw")({
-  head: () => ({ meta: [{ title: "Withdraw — Genuine Investment" }, { name: "description", content: "Request a withdrawal from your Genuine Investment account." }] }),
+  head: () => ({ meta: [
+    { title: "Withdraw — Genuine Investment" },
+    { name: "description", content: "Request a withdrawal from your Genuine Investment account." },
+    { property: "og:title", content: "Withdraw — Genuine Investment" },
+    { property: "og:description", content: "Request a withdrawal from your Genuine Investment account." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Withdraw,
 });
 

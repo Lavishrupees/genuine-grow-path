@@ -10,7 +10,15 @@ import { Landmark, Bitcoin, Copy } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/deposit")({
-  head: () => ({ meta: [{ title: "Deposit — Genuine Investment" }, { name: "description", content: "Fund your account via bank transfer or crypto wallet." }] }),
+  head: () => ({ meta: [
+    { title: "Deposit — Genuine Investment" },
+    { name: "description", content: "Fund your Genuine Investment account using the available deposit methods." },
+    { property: "og:title", content: "Deposit — Genuine Investment" },
+    { property: "og:description", content: "Fund your Genuine Investment account using the available deposit methods." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "robots", content: "noindex,nofollow" },
+  ] }),
   component: Deposit,
 });
 

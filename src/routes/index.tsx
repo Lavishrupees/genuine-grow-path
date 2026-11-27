@@ -14,6 +14,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Trusted investment platform offering plans across stocks, crypto and long-term portfolios. Together we succeed." },
       { property: "og:title", content: "Genuine Investment — Together we succeed" },
       { property: "og:description", content: "Trusted investment platform offering plans across stocks, crypto and long-term portfolios. Together we succeed." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,

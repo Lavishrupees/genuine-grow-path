@@ -3,7 +3,14 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { FAQS } from "@/lib/data";
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({ meta: [{ title: "FAQ — Genuine Investment" }, { name: "description", content: "Answers about risk management, deposits, withdrawals and how investing works." }] }),
+  head: () => ({ meta: [
+    { title: "FAQ — Genuine Investment" },
+    { name: "description", content: "Answers about risk management, deposits, withdrawals and how investing works." },
+    { property: "og:title", content: "FAQ — Genuine Investment" },
+    { property: "og:description", content: "Answers about risk management, deposits, withdrawals and how investing works." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: FAQ,
 });
 

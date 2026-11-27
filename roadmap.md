@@ -1,4 +1,4 @@
 - [x] Add admin-only account controls and record each account-management action.
 - [x] Safeguard customer financial and support records and block deletion when funds remain.
 - [x] Connect account controls, search, and recent action history in the admin dashboard.
-- [ ] Run the targeted tests and verify preview/build diagnostics.
+- [x] Run the targeted tests and verify preview/build diagnostics.

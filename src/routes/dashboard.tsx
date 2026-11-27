@@ -12,7 +12,15 @@ import { ArrowDownToLine, ArrowUpFromLine, BadgeCheck, Wallet, TrendingUp, Piggy
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard — Genuine Investment" }, { name: "description", content: "Your portfolio, plans and growth at a glance." }] }),
+  head: () => ({ meta: [
+    { title: "Dashboard — Genuine Investment" },
+    { name: "description", content: "Review your Genuine Investment portfolio, account activity, and plan details." },
+    { property: "og:title", content: "Dashboard — Genuine Investment" },
+    { property: "og:description", content: "Review your Genuine Investment portfolio, account activity, and plan details." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "robots", content: "noindex,nofollow" },
+  ] }),
   component: Dashboard,
 });
 

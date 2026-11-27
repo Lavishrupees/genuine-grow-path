@@ -4,7 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Target, Users, Globe2, Award } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "About — Genuine Investment" }, { name: "description", content: "Our mission is to make investing transparent, educational and accessible for everyone." }] }),
+  head: () => ({ meta: [
+    { title: "About — Genuine Investment" },
+    { name: "description", content: "Our mission is to make investing transparent, educational and accessible for everyone." },
+    { property: "og:title", content: "About — Genuine Investment" },
+    { property: "og:description", content: "Our mission is to make investing transparent, educational and accessible for everyone." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: About,
 });
 

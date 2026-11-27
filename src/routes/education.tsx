@@ -4,7 +4,14 @@ import { Badge } from "@/components/ui/badge";
 import { BookOpen, Bitcoin, LineChart, Clock, Globe2, ShieldAlert, GraduationCap } from "lucide-react";
 
 export const Route = createFileRoute("/education")({
-  head: () => ({ meta: [{ title: "Education — Genuine Investment" }, { name: "description", content: "Learn stocks, crypto, forex, long-term wealth building and risk management with our free education library." }] }),
+  head: () => ({ meta: [
+    { title: "Education — Genuine Investment" },
+    { name: "description", content: "Learn stocks, crypto, forex, long-term wealth building and risk management with our free education library." },
+    { property: "og:title", content: "Education — Genuine Investment" },
+    { property: "og:description", content: "Learn stocks, crypto, forex, long-term wealth building and risk management with our free education library." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Education,
 });
 

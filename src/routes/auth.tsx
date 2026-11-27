@@ -12,7 +12,15 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "Sign in — Genuine Investment" }, { name: "description", content: "Sign in or create your Genuine Investment account." }] }),
+  head: () => ({ meta: [
+    { title: "Sign in — Genuine Investment" },
+    { name: "description", content: "Sign in or create your Genuine Investment account." },
+    { property: "og:title", content: "Sign in — Genuine Investment" },
+    { property: "og:description", content: "Sign in or create your Genuine Investment account." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "robots", content: "noindex,nofollow" },
+  ] }),
   component: AuthPage,
 });
 

@@ -13,6 +13,10 @@ export const Route = createFileRoute("/admin/login")({
     meta: [
       { title: "Administrator sign in — Genuine Investment" },
       { name: "description", content: "Secure administrator access for the Genuine Investment platform." },
+      { property: "og:title", content: "Administrator sign in — Genuine Investment" },
+      { property: "og:description", content: "Secure administrator access for the Genuine Investment platform." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

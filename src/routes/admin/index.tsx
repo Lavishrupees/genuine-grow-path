@@ -14,7 +14,15 @@ import { UsersPanel, type PortfolioRow } from "@/components/admin/UsersPanel";
 
 
 export const Route = createFileRoute("/admin/")({
-  head: () => ({ meta: [{ title: "Admin — Genuine Investment" }] }),
+  head: () => ({ meta: [
+    { title: "Admin Dashboard — Genuine Investment" },
+    { name: "description", content: "Manage customer accounts, financial activity, and support conversations for Genuine Investment." },
+    { property: "og:title", content: "Admin Dashboard — Genuine Investment" },
+    { property: "og:description", content: "Manage customer accounts, financial activity, and support conversations for Genuine Investment." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "robots", content: "noindex,nofollow" },
+  ] }),
   component: AdminPage,
 });
 
