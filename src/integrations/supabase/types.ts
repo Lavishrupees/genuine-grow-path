@@ -21,20 +21,21 @@ export type Database = {
           actor_user_id: string
           completed_at: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           outcome: string
           target_email: string
           target_name: string
           target_user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_email: string
           actor_user_id: string
           completed_at?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           outcome?: string
           target_email: string
@@ -47,7 +48,7 @@ export type Database = {
           actor_user_id?: string
           completed_at?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           outcome?: string
           target_email?: string
@@ -72,6 +73,7 @@ export type Database = {
           visitor_name: string
           visitor_token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -115,6 +117,7 @@ export type Database = {
           sender: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id: string
@@ -159,6 +162,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_invested?: number
           created_at?: string
@@ -198,6 +202,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -236,6 +241,7 @@ export type Database = {
           updated_at: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           account_status?: string
           balance?: number
@@ -281,6 +287,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount: number
@@ -314,6 +321,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -380,8 +388,8 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_account_active: { Args: never; Returns: boolean }
-      is_admin: { Args: never; Returns: boolean }
+      is_account_active: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       revoke_admin_by_email: { Args: { _email: string }; Returns: string }
     }
     Enums: {
